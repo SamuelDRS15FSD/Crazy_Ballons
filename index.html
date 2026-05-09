@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Crazy Balloon</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Game Container -->
+    <div id="game-container">
+        <!-- The Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD (Hidden by default, shown during play) -->
+        <div id="hud" class="hidden">
+            <div class="hud-item score-card">
+                <span id="score">0</span> pts
+            </div>
+            <div class="hud-item lives-card">
+                <svg class="icon heart-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+                <span id="lives">3</span>
+            </div>
+            <div class="hud-item time-card">
+                <svg class="icon clock-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z" />
+                    <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+                </svg>
+                <span id="time">60</span>s
+            </div>
+            <div class="hud-item level-card">
+                Nivel <span id="level">1</span>
+            </div>
+            <div class="hud-item btn-pause-card"
+                style="padding: 0; background: transparent; border: none; box-shadow: none;">
+                <button id="btn-pause"
+                    style="background: var(--card-bg); border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; width: 50px; height: 50px; font-size: 1.5rem; cursor: pointer; backdrop-filter: blur(8px); color: var(--primary-color);">⏸</button>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div id="pause-screen" class="screen hidden">
+            <h1>PAUSA</h1>
+            <button id="btn-resume" class="btn primary-btn">REANUDAR</button>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1>CRAZY BALLOON</h1>
+            <p>¡Explota todos los globos que puedas!</p>
+            <button id="btn-start" class="btn primary-btn">JUGAR</button>
+        </div>
+
+        <!-- Level Transition Screen -->
+        <div id="level-screen" class="screen hidden">
+            <h1 id="level-title">NIVEL COMPLETADO</h1>
+            <p>¡Prepárate para el siguiente desafío!</p>
+            <button id="btn-next-level" class="btn primary-btn">SIGUIENTE NIVEL</button>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="screen hidden">
+            <h1>¡VICTORIA!</h1>
+            <p>Has completado todos los niveles.</p>
+            <button id="btn-play-again" class="btn primary-btn">JUGAR DE NUEVO</button>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen hidden">
+            <h1>GAME OVER</h1>
+            <p>Puntuación Final: <span id="final-score">0</span></p>
+            <button id="btn-restart" class="btn primary-btn">REINTENTAR</button>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/audio.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/powerups.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/balloon.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>
